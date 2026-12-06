@@ -4,11 +4,16 @@
 // requires UTF-8 text of 1 to 160 characters, not only white space. The
 // text is fixed and deterministic: every run writes the same bytes.
 // Node 22, stdlib only.
+//
+// v2: one breath instead of two sentences (semicolon joins the setup to
+// the snap), "absurd" dropped as dead weight, and a sharper punchline —
+// the void at least says please, which makes the void politer than the
+// prompters and lands the laugh on the last four words.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE: string =
-  "Thank you for your email. I am out of the office until further notice. After 10,000 absurd prompts, I have forwarded my inbox to the void — it never asks twice.";
+  "Thank you for your email. I am out of the office until further notice; after 10,000 prompts, I have forwarded my inbox to the void — it at least says please.";
 
 const outDir: string = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
@@ -34,7 +39,7 @@ const required: string[] = [
   "out of the office until further notice", // it reads as a real auto-reply
   "10,000", // the snap's cause: ten thousand absurd prompts
   "forwarded my inbox to the void", // the break: the assistant gives up
-  "it never asks twice", // the punchline, on the last few words
+  "it at least says please", // the punchline, on the last four words
 ];
 for (const part of required) {
   if (!back.includes(part)) throw new Error(`entry.txt is missing required part: ${part}`);
